@@ -1,7 +1,11 @@
 return {
   'nvim-mini/mini.splitjoin',
-  opts = {},
+  opts = {
+    mappings = {
+      toggle = 'gJ',
+    },
+  },
   keys = {
-    { 'gS', desc = 'Split/Join' },
+    { 'gJ', desc = 'Split/Join' },
   },
 }

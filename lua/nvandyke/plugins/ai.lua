@@ -48,7 +48,7 @@ return {
             win = {
               input = {
                 keys = {
-                  ['<a-a>'] = { 'opencode_send', mode = { 'n', 'i' } },
+                  ['<a-o>'] = { 'opencode_send', mode = { 'n', 'i' } },
                 },
               },
             },
@@ -119,9 +119,6 @@ return {
           },
         },
       }
-
-      -- Required for `opts.auto_reload`
-      vim.opt.autoread = true
 
       vim.keymap.set({ 'n', 'x' }, 'go', function()
         return require('opencode').operator '@this '
