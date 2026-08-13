@@ -76,10 +76,11 @@ vim.opt.cursorlineopt = 'both'
 vim.opt.scrolloff = 7
 vim.opt.sidescrolloff = 3
 
--- TODO: apparently Postgres files should still be .sql?
 vim.filetype.add {
   extension = {
-    psql = 'sql',
+    psql = 'sql', -- TODO: apparently Postgres files should still be .sql?
+    tf = 'terraform',
+    tfvars = 'terraform-vars',
   },
 }
 
@@ -95,7 +96,7 @@ vim.opt.autoread = true
 
 vim.opt.cmdheight = 0
 
-vim.opt.wrap = false
+vim.opt.wrap = true
 
 vim.opt.termguicolors = true
 vim.opt.guicursor:append 't:ver25'
