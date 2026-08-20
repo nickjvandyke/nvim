@@ -66,6 +66,8 @@ return {
       -- vim.api.nvim_set_hl(0, 'VirtualTextInfo', { link = 'DiagnosticVirtualLinesInfo' })
       -- vim.api.nvim_set_hl(0, 'VirtualTextHint', { link = 'DiagnosticVirtualLinesHint' })
 
+      vim.lsp.codelens.enable(false)
+
       vim.diagnostic.config {
         signs = {
           priority = 200,
