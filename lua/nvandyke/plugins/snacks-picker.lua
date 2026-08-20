@@ -10,6 +10,7 @@ return {
       sources = {
         explorer = {
           hidden = true,
+          ignored = true,
           auto_close = true,
           -- layout = { layout = { position = 'right' } },
         },
@@ -53,7 +54,7 @@ return {
   --stylua: ignore
   keys = {
     { '<leader><leader>', function() Snacks.picker.smart { hidden = true } end, desc = 'Smart Find Files', },
-    { "<leader>e", function() Snacks.explorer.reveal() end, desc = "File Explorer" },
+    { "\\", function() Snacks.explorer.reveal() end, desc = "File Explorer" },
     -- Find
     { "<leader>fb", function() Snacks.picker.buffers() end, desc = "Buffers" },
     { "<leader>fc", function() Snacks.picker.files { cwd = vim.fn.stdpath('config') .. '/..', hidden = true } end, desc = "Find Config File" },

@@ -1,6 +1,7 @@
 return {
   'mikavilpas/yazi.nvim',
   cmd = 'Yazi',
+  enabled = false,
   keys = {
     {
       '\\',
