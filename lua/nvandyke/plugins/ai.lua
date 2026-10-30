@@ -101,14 +101,11 @@ return {
           -- }
         },
         select = {
-          prompts = {
-            -- code_reviewer = '@code-reviewer Review @buffer',
-            -- append = 'meow space ',
-          },
-          commands = {
-            -- ['meowwww'] = 'MEOW MEOW',
-            -- ['session.list'] = 'List Sessions',
-          },
+          -- prompts = {
+          --   -- code_reviewer = '@code-reviewer Review @buffer',
+          --   -- append = 'meow space ',
+          -- },
+          commands = true,
         },
         events = {
           permissions = {
