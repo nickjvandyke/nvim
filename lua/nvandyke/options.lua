@@ -103,7 +103,7 @@ vim.opt.guicursor:append 't:ver25'
 
 vim.opt.foldmethod = 'expr' -- Define folds using an expression
 vim.opt.foldexpr = 'v:lua.vim.treesitter.foldexpr()' -- Use Treesitter for folding
-vim.opt.foldlevelstart = 99
+vim.opt.foldlevelstart = 0
 vim.opt.foldtext = '' -- Syntax highlight first line of fold
 -- vim.api.nvim_create_autocmd('BufNew', {
 --   pattern = '*',
