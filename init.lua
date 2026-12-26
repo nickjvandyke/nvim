@@ -3,6 +3,7 @@
 
 require 'nvandyke.options'
 require 'nvandyke.maps'
+require 'nvandyke.completion'
 require 'nvandyke.commands'
 
 -- [[ Install `lazy.nvim` plugin manager ]]

@@ -60,23 +60,6 @@ return {
         vim.lsp.buf.rename()
       end, { desc = 'LSP Rename' })
 
-      -- Manual completion trigger. Accept with <C-y>.
-      vim.keymap.set('i', '<C-space>', function()
-        vim.lsp.completion.get()
-      end, { desc = 'LSP completion' })
-
-      -- Register native LSP completion side effects (snippet expansion, text edits).
-      -- 'autocomplete' pulls candidates through 'omnifunc'; autotrigger stays off.
-      vim.api.nvim_create_autocmd('LspAttach', {
-        group = vim.api.nvim_create_augroup('nvandyke-lsp-completion', { clear = true }),
-        callback = function(ev)
-          local client = vim.lsp.get_client_by_id(ev.data.client_id)
-          if client and client:supports_method('textDocument/completion') then
-            vim.lsp.completion.enable(true, client.id, ev.buf)
-          end
-        end,
-      })
-
       -- Depends on the theme, apparently
       -- vim.api.nvim_set_hl(0, 'VirtualTextError', { link = 'DiagnosticVirtualLinesError' })
       -- vim.api.nvim_set_hl(0, 'VirtualTextWarn', { link = 'DiagnosticVirtualLinesWarn' })

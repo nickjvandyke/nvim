@@ -117,37 +117,3 @@ vim.o.laststatus = 0
 
 vim.api.nvim_command 'aunmenu PopUp.How-to\\ disable\\ mouse'
 vim.api.nvim_command 'aunmenu PopUp.-1-'
-
--- Native autocompletion (Neovim 0.13+)
--- 'o' pulls LSP candidates from 'omnifunc', which vim.lsp sets automatically.
-vim.opt.autocomplete = true
-vim.opt.autocompletedelay = 100
-vim.opt.completeopt = 'menu,menuone,popup,fuzzy,noselect'
-vim.opt.complete = '.,w,b,u,o'
-
--- Highlight completion items without inserting them. Accept with <C-y>.
-vim.keymap.set('i', '<C-n>', function()
-  return vim.fn.pumvisible() == 1 and '<Down>' or '<C-n>'
-end, { expr = true, desc = 'Select next completion item' })
-vim.keymap.set('i', '<C-p>', function()
-  return vim.fn.pumvisible() == 1 and '<Up>' or '<C-p>'
-end, { expr = true, desc = 'Select previous completion item' })
-
--- Do not autocomplete in floating windows (e.g. snacks picker input).
-vim.api.nvim_create_autocmd({ 'BufEnter', 'WinEnter' }, {
-  group = vim.api.nvim_create_augroup('nvandyke-autocomplete-float', { clear = true }),
-  callback = function()
-    local is_float = vim.api.nvim_win_get_config(0).relative ~= ''
-    vim.bo.autocomplete = not is_float
-  end,
-})
-
--- Command-line popup for : commands
-vim.opt.wildmode = 'noselect:lastused,full'
-vim.opt.wildoptions = 'pum'
-vim.api.nvim_create_autocmd('CmdlineChanged', {
-  pattern = ':',
-  callback = function()
-    vim.fn.wildtrigger()
-  end,
-})
